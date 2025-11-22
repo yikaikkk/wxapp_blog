@@ -1,0 +1,94 @@
+<!-- 文章详情页 -->
+<view class="container">
+  <view class="article-container">
+    <!-- 文章标题 -->
+    <view class="article-title">
+      {{article.articleTitle}}
+    </view>
+    
+    <!-- 文章信息 -->
+    <view class="article-meta">
+      <view class="meta-item">
+        <text class="iconfont iconcalendar"></text>
+        {{article.createTime}}
+      </view>
+      <view class="meta-item">
+        <text class="iconfont iconinbox"></text>
+        {{article.categoryName}}
+      </view>
+      <view class="meta-item">
+        <text class="iconfont iconeye"></text>
+        {{article.viewsCount}}
+      </view>
+      <view class="meta-item">
+        <icon type="comment"></icon>
+        {{article.commentCount}}
+      </view>
+    </view>
+    
+    <!-- 文章标签 -->
+    <view class="article-tags">
+      <block wx:for="{{article.tagDTOList}}" wx:key="id">
+        <text class="tag">{{item.tagName}}</text>
+      </block>
+    </view>
+    
+    <!-- 文章内容 -->
+    <view class="article-content">
+      <!-- 使用 rich-text 显示富文本内容 -->
+      <rich-text nodes="{{articleContent}}"></rich-text>
+    </view>
+    
+    <!-- 文章操作 -->
+    <view class="article-actions">
+      <button class="action-btn" bindtap="likeArticle">
+        <icon type="heart{{isLiked ? '' : '-o'}}"></icon>
+        {{isLiked ? '已点赞' : '点赞'}} ({{article.likeCount}})
+      </button>
+      <button class="action-btn" bindtap="shareArticle">
+        <icon type="share"></icon>
+        分享
+      </button>
+    </view>
+    
+    <!-- 推荐文章 -->
+    <view class="recommend-section" wx:if="{{recommendArticles.length > 0}}">
+      <view class="section-title">推荐文章</view>
+      <block wx:for="{{recommendArticles}}" wx:key="id">
+        <view class="recommend-item" bindtap="navigateToArticle" data-id="{{item.id}}">
+          <image class="recommend-cover" src="{{item.articleCover}}" mode="aspectFill"></image>
+          <view class="recommend-info">
+            <view class="recommend-title">{{item.articleTitle}}</view>
+            <view class="recommend-meta">
+              <icon type="calendar"></icon>
+              {{item.createTime}}
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+  
+  <!-- 评论区 -->
+  <view class="comments-section">
+    <view class="section-title">评论 ({{commentCount}})</view>
+    
+    <!-- 发表评论 -->
+    <view class="comment-form">
+      <textarea placeholder="请输入评论内容..." bindinput="onCommentInput" value="{{commentContent}}"></textarea>
+      <button bindtap="submitComment">发表评论</button>
+    </view>
+    
+    <!-- 评论列表 -->
+    <block wx:for="{{comments}}" wx:key="id">
+      <view class="comment-item">
+        <image class="comment-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+        <view class="comment-content">
+          <view class="comment-author">{{item.nickname}}</view>
+          <view class="comment-text">{{item.content}}</view>
+          <view class="comment-time">{{item.createTime}}</view>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

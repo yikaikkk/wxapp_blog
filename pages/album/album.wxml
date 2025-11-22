@@ -1,0 +1,21 @@
+<!-- 相册页面 -->
+<view class="container">
+  <view class="album-container">
+    <view class="page-header">
+      <text class="header-title">相册列表</text>
+      <text class="header-count">共有 {{albumList.length}} 个相册</text>
+    </view>
+    
+    <view class="album-grid">
+      <block wx:for="{{albumList}}" wx:key="id">
+        <view class="album-item" bindtap="navigateToPhoto" data-id="{{item.id}}">
+          <image class="album-cover" src="{{item.albumCover}}" mode="aspectFill"></image>
+          <view class="album-info">
+            <text class="album-name">{{item.albumName}}</text>
+            <text class="photo-count">{{item.photoCount}} 张照片</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

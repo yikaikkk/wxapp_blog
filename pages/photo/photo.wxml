@@ -1,0 +1,17 @@
+<!-- 照片页面 -->
+<view class="container">
+  <view class="photo-container">
+    <view class="album-header">
+      <text class="album-title">{{albumName}}</text>
+      <text class="photo-count">{{photoList.length}} 张照片</text>
+    </view>
+    
+    <view class="photo-grid">
+      <block wx:for="{{photoList}}" wx:key="id">
+        <view class="photo-item" bindtap="previewImage" data-url="{{item.photoSrc}}">
+          <image class="photo" src="{{item.photoSrc}}" mode="aspectFill"></image>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

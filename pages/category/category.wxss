@@ -1,0 +1,64 @@
+/* 分类页面样式 */
+.category-container {
+  padding: 20rpx;
+  background: #fff;
+}
+
+.page-header {
+  text-align: center;
+  padding: 30rpx 0;
+  margin-bottom: 30rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.header-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.header-count {
+  font-size: 26rpx;
+  color: #858585;
+}
+
+.category-list {
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.category-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 20rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.category-item:last-child {
+  border-bottom: none;
+}
+
+.category-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.category-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.article-count {
+  font-size: 24rpx;
+  color: #858585;
+}
+
+.iconarrow-right {
+  font-size: 30rpx;
+  color: #ccc;
+}

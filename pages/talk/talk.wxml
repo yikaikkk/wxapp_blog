@@ -1,0 +1,48 @@
+<!-- 说说页面 -->
+<view class="container">
+  <view class="talk-container">
+    <view class="page-header">
+      <text class="header-title">说说列表</text>
+    </view>
+    
+    <view class="talk-list">
+      <block wx:for="{{talkList}}" wx:key="id">
+        <view class="talk-item">
+          <view class="talk-header">
+            <image class="user-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+            <view class="user-info">
+              <text class="user-name">{{item.nickname}}</text>
+              <text class="talk-time">{{item.createTime}}</text>
+            </view>
+          </view>
+          <view class="talk-content">
+            <text>{{item.content}}</text>
+          </view>
+          <view class="talk-images" wx:if="{{item.imgList && item.imgList.length > 0}}">
+            <block wx:for="{{item.imgList}}" wx:key="index">
+              <image class="talk-image" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-urls="{{item.imgList}}" data-current="{{item}}"></image>
+            </block>
+          </view>
+          <view class="talk-footer">
+            <text class="like-count" bindtap="likeTalk" data-id="{{item.id}}">
+              <icon type="heart{{item.isLike ? '' : '-o'}}"></icon>
+              {{item.likeCount}}
+            </text>
+            <text class="comment-count" bindtap="navigateToTalkInfo" data-id="{{item.id}}">
+              <icon type="comment"></icon>
+              {{item.commentCount}}
+            </text>
+          </view>
+        </view>
+      </block>
+    </view>
+    
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore}}">
+      <loading show="{{loading}}">正在加载...</loading>
+    </view>
+    <view class="no-more" wx:else>
+      <text>没有更多内容了</text>
+    </view>
+  </view>
+</view>

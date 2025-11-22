@@ -1,0 +1,423 @@
+/* 通用样式类 */
+
+/* 文本对齐 */
+.text-left {
+  text-align: left;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+/* 浮动 */
+.float-left {
+  float: left;
+}
+
+.float-right {
+  float: right;
+}
+
+.clearfix::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* 边距 */
+.m-0 {
+  margin: 0;
+}
+
+.m-5 {
+  margin: 10rpx;
+}
+
+.m-10 {
+  margin: 20rpx;
+}
+
+.m-15 {
+  margin: 30rpx;
+}
+
+.m-20 {
+  margin: 40rpx;
+}
+
+.mt-0 {
+  margin-top: 0;
+}
+
+.mt-5 {
+  margin-top: 10rpx;
+}
+
+.mt-10 {
+  margin-top: 20rpx;
+}
+
+.mt-15 {
+  margin-top: 30rpx;
+}
+
+.mt-20 {
+  margin-top: 40rpx;
+}
+
+.mb-0 {
+  margin-bottom: 0;
+}
+
+.mb-5 {
+  margin-bottom: 10rpx;
+}
+
+.mb-10 {
+  margin-bottom: 20rpx;
+}
+
+.mb-15 {
+  margin-bottom: 30rpx;
+}
+
+.mb-20 {
+  margin-bottom: 40rpx;
+}
+
+.ml-0 {
+  margin-left: 0;
+}
+
+.ml-5 {
+  margin-left: 10rpx;
+}
+
+.ml-10 {
+  margin-left: 20rpx;
+}
+
+.ml-15 {
+  margin-left: 30rpx;
+}
+
+.ml-20 {
+  margin-left: 40rpx;
+}
+
+.mr-0 {
+  margin-right: 0;
+}
+
+.mr-5 {
+  margin-right: 10rpx;
+}
+
+.mr-10 {
+  margin-right: 20rpx;
+}
+
+.mr-15 {
+  margin-right: 30rpx;
+}
+
+.mr-20 {
+  margin-right: 40rpx;
+}
+
+/* 内边距 */
+.p-0 {
+  padding: 0;
+}
+
+.p-5 {
+  padding: 10rpx;
+}
+
+.p-10 {
+  padding: 20rpx;
+}
+
+.p-15 {
+  padding: 30rpx;
+}
+
+.p-20 {
+  padding: 40rpx;
+}
+
+.pt-0 {
+  padding-top: 0;
+}
+
+.pt-5 {
+  padding-top: 10rpx;
+}
+
+.pt-10 {
+  padding-top: 20rpx;
+}
+
+.pt-15 {
+  padding-top: 30rpx;
+}
+
+.pt-20 {
+  padding-top: 40rpx;
+}
+
+.pb-0 {
+  padding-bottom: 0;
+}
+
+.pb-5 {
+  padding-bottom: 10rpx;
+}
+
+.pb-10 {
+  padding-bottom: 20rpx;
+}
+
+.pb-15 {
+  padding-bottom: 30rpx;
+}
+
+.pb-20 {
+  padding-bottom: 40rpx;
+}
+
+.pl-0 {
+  padding-left: 0;
+}
+
+.pl-5 {
+  padding-left: 10rpx;
+}
+
+.pl-10 {
+  padding-left: 20rpx;
+}
+
+.pl-15 {
+  padding-left: 30rpx;
+}
+
+.pl-20 {
+  padding-left: 40rpx;
+}
+
+.pr-0 {
+  padding-right: 0;
+}
+
+.pr-5 {
+  padding-right: 10rpx;
+}
+
+.pr-10 {
+  padding-right: 20rpx;
+}
+
+.pr-15 {
+  padding-right: 30rpx;
+}
+
+.pr-20 {
+  padding-right: 40rpx;
+}
+
+/* 文本颜色 */
+.text-primary {
+  color: #49b1f5;
+}
+
+.text-success {
+  color: #5cce69;
+}
+
+.text-warning {
+  color: #f6c343;
+}
+
+.text-danger {
+  color: #ff7242;
+}
+
+.text-info {
+  color: #9c6bff;
+}
+
+.text-muted {
+  color: #858585;
+}
+
+.text-dark {
+  color: #333;
+}
+
+.text-light {
+  color: #fff;
+}
+
+/* 背景颜色 */
+.bg-primary {
+  background-color: #49b1f5;
+}
+
+.bg-success {
+  background-color: #5cce69;
+}
+
+.bg-warning {
+  background-color: #f6c343;
+}
+
+.bg-danger {
+  background-color: #ff7242;
+}
+
+.bg-info {
+  background-color: #9c6bff;
+}
+
+.bg-light {
+  background-color: #f5f5f5;
+}
+
+.bg-dark {
+  background-color: #333;
+}
+
+.bg-white {
+  background-color: #fff;
+}
+
+/* 字体大小 */
+.font-xs {
+  font-size: 20rpx;
+}
+
+.font-sm {
+  font-size: 24rpx;
+}
+
+.font-md {
+  font-size: 28rpx;
+}
+
+.font-lg {
+  font-size: 32rpx;
+}
+
+.font-xl {
+  font-size: 36rpx;
+}
+
+/* 字体粗细 */
+.font-weight-light {
+  font-weight: 300;
+}
+
+.font-weight-normal {
+  font-weight: 400;
+}
+
+.font-weight-bold {
+  font-weight: 700;
+}
+
+/* 边框 */
+.border {
+  border: 1rpx solid #eee;
+}
+
+.border-top {
+  border-top: 1rpx solid #eee;
+}
+
+.border-bottom {
+  border-bottom: 1rpx solid #eee;
+}
+
+.border-left {
+  border-left: 1rpx solid #eee;
+}
+
+.border-right {
+  border-right: 1rpx solid #eee;
+}
+
+/* 圆角 */
+.rounded {
+  border-radius: 8rpx;
+}
+
+.rounded-circle {
+  border-radius: 50%;
+}
+
+.rounded-pill {
+  border-radius: 50rpx;
+}
+
+/* 阴影 */
+.shadow {
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+/* Flex布局 */
+.d-flex {
+  display: flex;
+}
+
+.flex-row {
+  flex-direction: row;
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+.justify-content-start {
+  justify-content: flex-start;
+}
+
+.justify-content-center {
+  justify-content: center;
+}
+
+.justify-content-end {
+  justify-content: flex-end;
+}
+
+.justify-content-between {
+  justify-content: space-between;
+}
+
+.justify-content-around {
+  justify-content: space-around;
+}
+
+.align-items-start {
+  align-items: flex-start;
+}
+
+.align-items-center {
+  align-items: center;
+}
+
+.align-items-end {
+  align-items: flex-end;
+}
+
+.align-items-baseline {
+  align-items: baseline;
+}
+
+.align-items-stretch {
+  align-items: stretch;
+}

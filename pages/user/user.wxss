@@ -1,0 +1,84 @@
+/* 个人中心页面样式 */
+.user-container {
+  padding: 20rpx;
+  background: #fff;
+}
+
+.user-header {
+  display: flex;
+  align-items: center;
+  padding: 40rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.user-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  margin-right: 30rpx;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.user-intro {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.user-actions {
+  display: flex;
+  justify-content: space-around;
+  padding: 40rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.action-item .iconfont {
+  font-size: 48rpx;
+  margin-bottom: 10rpx;
+  color: #49b1f5;
+}
+
+.action-item text:last-child {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.settings-section {
+  margin-top: 40rpx;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 20rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.setting-item:last-child {
+  border-bottom: none;
+}
+
+.setting-label {
+  font-size: 28rpx;
+}
+
+.iconarrow-right {
+  font-size: 30rpx;
+  color: #ccc;
+}

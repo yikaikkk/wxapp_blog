@@ -1,0 +1,37 @@
+<!-- 登录页面 -->
+<view class="container">
+  <view class="login-container">
+    <view class="login-header">
+      <text class="header-title">用户登录</text>
+    </view>
+    
+    <view class="login-form">
+      <view class="form-item">
+        <input type="text" placeholder="请输入用户名/邮箱" bindinput="onUsernameInput" value="{{username}}" />
+      </view>
+      <view class="form-item">
+        <input type="password" placeholder="请输入密码" bindinput="onPasswordInput" value="{{password}}" />
+      </view>
+      <button class="login-btn" bindtap="login">登录</button>
+    </view>
+    
+    <view class="oauth-login">
+      <text class="oauth-title">第三方登录</text>
+      <view class="oauth-buttons">
+        <button class="oauth-btn qq" bindtap="loginWithQQ">
+          <icon type="qq"></icon>
+          QQ登录
+        </button>
+        <button class="oauth-btn weibo" bindtap="loginWithWeibo">
+          <icon type="weibo"></icon>
+          微博登录
+        </button>
+      </view>
+    </view>
+    
+    <view class="register-link">
+      <text>还没有账号？</text>
+      <text class="link" bindtap="navigateToRegister">立即注册</text>
+    </view>
+  </view>
+</view>

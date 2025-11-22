@@ -1,0 +1,40 @@
+<!-- 留言板页面 -->
+<view class="container">
+  <view class="message-container">
+    <view class="page-header">
+      <text class="header-title">留言板</text>
+    </view>
+    
+    <!-- 发表留言 -->
+    <view class="message-form">
+      <textarea placeholder="请输入留言内容..." bindinput="onMessageInput" value="{{messageContent}}"></textarea>
+      <button bindtap="submitMessage">发表留言</button>
+    </view>
+    
+    <!-- 留言列表 -->
+    <view class="message-list">
+      <block wx:for="{{messages}}" wx:key="id">
+        <view class="message-item">
+          <view class="message-header">
+            <image class="user-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+            <view class="user-info">
+              <text class="user-name">{{item.nickname}}</text>
+              <text class="message-time">{{item.createTime}}</text>
+            </view>
+          </view>
+          <view class="message-content">
+            <text>{{item.content}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+    
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore}}">
+      <loading show="{{loading}}">正在加载...</loading>
+    </view>
+    <view class="no-more" wx:else>
+      <text>没有更多内容了</text>
+    </view>
+  </view>
+</view>

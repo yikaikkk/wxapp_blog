@@ -1,0 +1,40 @@
+<!-- 归档页面 -->
+<view class="container">
+  <view class="archive-container">
+    <view class="archive-header">
+      <text class="header-title">文章归档</text>
+      <text class="header-count">共有 {{articleCount}} 篇文章</text>
+    </view>
+    
+    <view class="archive-list">
+      <block wx:for="{{archiveList}}" wx:key="year">
+        <view class="archive-year">
+          <view class="year-header">
+            <text class="year-text">{{item.year}}</text>
+            <text class="year-count">{{item.articles.length}} 篇</text>
+          </view>
+          
+          <view class="month-list">
+            <block wx:for="{{item.articles}}" wx:key="month">
+              <view class="month-item">
+                <view class="month-header">
+                  <text class="month-text">{{item.month}}月</text>
+                  <text class="month-count">{{item.articles.length}} 篇</text>
+                </view>
+                
+                <view class="article-list">
+                  <block wx:for="{{item.articles}}" wx:key="id">
+                    <view class="article-item" bindtap="navigateToArticle" data-id="{{item.id}}">
+                      <text class="article-date">{{item.createTime}}</text>
+                      <text class="article-title">{{item.articleTitle}}</text>
+                    </view>
+                  </block>
+                </view>
+              </view>
+            </block>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

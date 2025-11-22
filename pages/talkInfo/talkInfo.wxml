@@ -1,0 +1,56 @@
+<!-- 说说详情页面 -->
+<view class="container">
+  <view class="talk-detail-container">
+    <!-- 说说内容 -->
+    <view class="talk-item">
+      <view class="talk-header">
+        <image class="user-avatar" src="{{talk.avatar}}" mode="aspectFill"></image>
+        <view class="user-info">
+          <text class="user-name">{{talk.nickname}}</text>
+          <text class="talk-time">{{talk.createTime}}</text>
+        </view>
+      </view>
+      <view class="talk-content">
+        <text>{{talk.content}}</text>
+      </view>
+      <view class="talk-images" wx:if="{{talk.imgList && talk.imgList.length > 0}}">
+        <block wx:for="{{talk.imgList}}" wx:key="index">
+          <image class="talk-image" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-urls="{{talk.imgList}}" data-current="{{item}}"></image>
+        </block>
+      </view>
+      <view class="talk-footer">
+        <text class="like-count" bindtap="likeTalk">
+          <icon type="heart{{talk.isLike ? '' : '-o'}}"></icon>
+          {{talk.likeCount}}
+        </text>
+        <text class="comment-count">
+          <icon type="comment"></icon>
+          {{talk.commentCount}}
+        </text>
+      </view>
+    </view>
+    
+    <!-- 评论区 -->
+    <view class="comments-section">
+      <view class="section-title">评论 ({{commentCount}})</view>
+      
+      <!-- 发表评论 -->
+      <view class="comment-form">
+        <textarea placeholder="请输入评论内容..." bindinput="onCommentInput" value="{{commentContent}}"></textarea>
+        <button bindtap="submitComment">发表评论</button>
+      </view>
+      
+      <!-- 评论列表 -->
+      <block wx:for="{{comments}}" wx:key="id">
+        <view class="comment-item">
+          <image class="comment-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+          <view class="comment-content">
+            <view class="comment-author">{{item.nickname}}</view>
+            <view class="comment-text">{{item.content}}</view>
+            <view class="comment-time">{{item.createTime}}</view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

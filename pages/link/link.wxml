@@ -1,0 +1,21 @@
+<!-- 友链页面 -->
+<view class="container">
+  <view class="link-container">
+    <view class="page-header">
+      <text class="header-title">友情链接</text>
+      <text class="header-count">共有 {{friendLinkList.length}} 个友链</text>
+    </view>
+    
+    <view class="link-list">
+      <block wx:for="{{friendLinkList}}" wx:key="id">
+        <view class="link-item" bindtap="openLink" data-url="{{item.linkAddress}}">
+          <image class="link-avatar" src="{{item.linkAvatar}}" mode="aspectFill"></image>
+          <view class="link-info">
+            <text class="link-name">{{item.linkName}}</text>
+            <text class="link-intro">{{item.linkIntro}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,30 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/article/article",
+    "pages/archive/archive",
+    "pages/album/album",
+    "pages/photo/photo",
+    "pages/talk/talk",
+    "pages/talkInfo/talkInfo",
+    "pages/tag/tag",
+    "pages/category/category",
+    "pages/articleList/articleList",
+    "pages/link/link",
+    "pages/about/about",
+    "pages/message/message",
+    "pages/user/user",
+    "pages/login/login",
+    "pages/webview/webview"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "博客",
+    "navigationBarTextStyle": "black"
+  },
+  "sitemapLocation": "sitemap.json",
+  "usingComponents": {
+    "icon": "/components/icon/icon"
+  }
+}

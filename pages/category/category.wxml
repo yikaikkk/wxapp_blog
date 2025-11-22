@@ -1,0 +1,21 @@
+<!-- 分类页面 -->
+<view class="container">
+  <view class="category-container">
+    <view class="page-header">
+      <text class="header-title">文章分类</text>
+      <text class="header-count">共有 {{categoryList.length}} 个分类</text>
+    </view>
+    
+    <view class="category-list">
+      <block wx:for="{{categoryList}}" wx:key="id">
+        <view class="category-item" bindtap="navigateToArticleList" data-type="category" data-id="{{item.id}}">
+          <view class="category-info">
+            <text class="category-name">{{item.categoryName}}</text>
+            <text class="article-count">{{item.articleCount}} 篇文章</text>
+          </view>
+          <icon type="arrow-right"></icon>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

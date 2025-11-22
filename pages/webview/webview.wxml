@@ -1,0 +1,2 @@
+<!-- WebView页面 -->
+<web-view src="{{url}}"></web-view>

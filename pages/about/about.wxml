@@ -1,0 +1,32 @@
+<!-- 关于我页面 -->
+<view class="container">
+  <view class="about-container">
+    <view class="author-section">
+      <image class="author-avatar" src="{{blogInfo.websiteConfig.websiteAvatar}}" mode="aspectFill"></image>
+      <view class="author-name">{{blogInfo.websiteConfig.websiteAuthor}}</view>
+      <view class="author-intro">{{blogInfo.websiteConfig.websiteIntro}}</view>
+    </view>
+    
+    <view class="content-section">
+      <rich-text class="about-content" nodes="{{aboutContent}}"></rich-text>
+    </view>
+    
+    <view class="contact-section">
+      <view class="section-title">联系方式</view>
+      <view class="contact-list">
+        <view class="contact-item" wx:if="{{blogInfo.websiteConfig.qq}}">
+          <icon type="qq"></icon>
+          <text>QQ: {{blogInfo.websiteConfig.qq}}</text>
+        </view>
+        <view class="contact-item" wx:if="{{blogInfo.websiteConfig.github}}">
+          <icon type="github"></icon>
+          <text>Github: {{blogInfo.websiteConfig.github}}</text>
+        </view>
+        <view class="contact-item" wx:if="{{blogInfo.websiteConfig.gitee}}">
+          <icon type="gitee"></icon>
+          <text>Gitee: {{blogInfo.websiteConfig.gitee}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,44 @@
+<!-- 文章列表页面 -->
+<view class="container">
+  <view class="article-list-container">
+    <view class="list-header">
+      <text class="header-title">{{headerTitle}}</text>
+    </view>
+    
+    <view class="article-list">
+      <block wx:for="{{articleList}}" wx:key="id">
+        <view class="article-item" bindtap="navigateToArticle" data-id="{{item.id}}">
+          <image class="article-cover" src="{{item.articleCover}}" mode="aspectFill"></image>
+          <view class="article-info">
+            <view class="article-title">{{item.articleTitle}}</view>
+            <view class="article-meta">
+              <text class="meta-item">
+                <icon type="calendar"></icon>
+                {{item.createTime}}
+              </text>
+              <text class="meta-item">
+                <icon type="inbox"></icon>
+                {{item.categoryName}}
+              </text>
+              <text class="meta-item">
+                <icon type="eye"></icon>
+                {{item.viewsCount}}
+              </text>
+            </view>
+            <view class="article-summary">
+              {{item.articleContent}}
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+    
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore}}">
+      <loading show="{{loading}}">正在加载...</loading>
+    </view>
+    <view class="no-more" wx:else>
+      <text>没有更多内容了</text>
+    </view>
+  </view>
+</view>

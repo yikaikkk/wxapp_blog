@@ -1,0 +1,17 @@
+<!-- 标签页面 -->
+<view class="container">
+  <view class="tag-container">
+    <view class="page-header">
+      <text class="header-title">文章标签</text>
+      <text class="header-count">共有 {{tagList.length}} 个标签</text>
+    </view>
+    
+    <view class="tag-cloud">
+      <block wx:for="{{tagList}}" wx:key="id">
+        <text class="tag-item" style="font-size: {{item.fontSize}}rpx; color: {{item.color}}" bindtap="navigateToArticleList" data-type="tag" data-id="{{item.id}}">
+          {{item.tagName}}
+        </text>
+      </block>
+    </view>
+  </view>
+</view>

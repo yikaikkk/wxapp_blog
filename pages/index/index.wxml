@@ -1,0 +1,166 @@
+<!-- 首页 -->
+<view class="container">
+  <!-- banner -->
+  <view class="home-banner" style="{{cover}}">
+    <view class="banner-container">
+      <!-- 博客标题 -->
+      <view class="blog-title">
+        {{blogInfo.websiteConfig.websiteName}}
+      </view>
+      <!-- 一言 -->
+      <view class="blog-intro">
+        {{typedText}}
+      </view>
+      <!-- 联系方式 -->
+      <view class="blog-contact">
+        <icon wx:if="{{isShowSocial('qq')}}" type="qq" custom-class="mr-5" bindtap="openSocialUrl" data-url="{{qqUrl}}"></icon>
+        <icon wx:if="{{isShowSocial('github')}}" type="github" custom-class="mr-5" bindtap="openSocialUrl" data-url="{{githubUrl}}"></icon>
+        <icon wx:if="{{isShowSocial('gitee')}}" type="gitee" bindtap="openSocialUrl" data-url="{{giteeUrl}}"></icon>
+      </view>
+    </view>
+    <!-- 向下滚动提示 -->
+    <view class="scroll-down" bindtap="scrollDown">
+      <icon type="arrow-down"></icon>
+    </view>
+  </view>
+
+  <!-- 主页内容 -->
+  <scroll-view scroll-y="true" class="home-container" style="margin-top: {{containerMarginTop}}px">
+    <view class="main-content">
+      <!-- 说说轮播 -->
+      <view class="article-card" wx:if="{{talkList.length > 0}}">
+        <!-- 简化的说说展示 -->
+        <swiper indicator-dots="true" autoplay="true" interval="5000" duration="1000" circular="true">
+          <block wx:for="{{talkList}}" wx:key="id">
+            <swiper-item>
+              <view class="talk-item">
+                <text>{{item.content}}</text>
+              </view>
+            </swiper-item>
+          </block>
+        </swiper>
+      </view>
+
+      <!-- 文章列表 -->
+      <block wx:for="{{articleList}}" wx:key="id">
+        <view class="article-card">
+          <!-- 文章封面图 -->
+          <view class="{{index % 2 == 0 ? 'article-cover left-radius' : 'article-cover right-radius'}}">
+            <image class="cover-image" src="{{item.articleCover}}" mode="widthFix" bindtap="navigateToArticle" data-id="{{item.id}}"></image>
+          </view>
+          <!-- 文章信息 -->
+          <view class="article-wrapper">
+            <view class="article-title" bindtap="navigateToArticle" data-id="{{item.id}}">
+              {{item.articleTitle}}
+            </view>
+            <view class="article-info">
+              <!-- 是否置顶 -->
+              <text wx:if="{{item.isTop == 1}}" class="text-danger">
+                <icon type="zhiding"></icon> 置顶
+              </text>
+              <text wx:if="{{item.isTop == 1}}" class="separator">|</text>
+              <!-- 发表时间 -->
+              <icon type="calendar"></icon>
+              {{item.createTime}}
+              <text class="separator">|</text>
+              <!-- 文章分类 -->
+              <text bindtap="navigateToCategory" data-id="{{item.categoryId}}">
+                <icon type="inbox"></icon>
+                {{item.categoryName}}
+              </text>
+              <text class="separator">|</text>
+              <!-- 文章标签 -->
+              <block wx:for="{{item.tagDTOList}}" wx:key="id">
+                <text class="tag" bindtap="navigateToTag" data-id="{{item.id}}">
+                  <icon type="tag"></icon>{{item.tagName}}
+                </text>
+              </block>
+            </view>
+            <!-- 文章摘要 -->
+            <view class="article-content">
+              {{item.articleContent}}
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 加载更多 -->
+      <view class="load-more" wx:if="{{hasMore}}">
+        <loading show="{{loading}}">正在加载...</loading>
+      </view>
+      <view class="no-more" wx:else>
+        <text>没有更多内容了</text>
+      </view>
+    </view>
+
+    <!-- 右侧博主信息（简化版） -->
+    <view class="sidebar" wx:if="{{showSidebar}}">
+      <!-- 博主信息 -->
+      <view class="blog-card">
+        <view class="author-wrapper">
+          <!-- 博主头像 -->
+          <image class="author-avatar" src="{{blogInfo.websiteConfig.websiteAvatar}}" mode="aspectFill"></image>
+          <view class="author-name">
+            {{blogInfo.websiteConfig.websiteAuthor}}
+          </view>
+          <view class="author-intro">
+            {{blogInfo.websiteConfig.websiteIntro}}
+          </view>
+        </view>
+        <!-- 博客统计 -->
+        <view class="blog-info-wrapper">
+          <view class="blog-info-data" bindtap="navigateToArchives">
+            <view>文章</view>
+            <view class="count">{{blogInfo.articleCount}}</view>
+          </view>
+          <view class="blog-info-data" bindtap="navigateToCategories">
+            <view>分类</view>
+            <view class="count">{{blogInfo.categoryCount}}</view>
+          </view>
+          <view class="blog-info-data" bindtap="navigateToTags">
+            <view>标签</view>
+            <view class="count">{{blogInfo.tagCount}}</view>
+          </view>
+        </view>
+        <!-- 收藏按钮 -->
+        <button class="collection-btn" bindtap="addToFavorites">
+          <icon type="bookmark"></icon>
+          加入书签
+        </button>
+        <!-- 社交链接 -->
+        <view class="card-info-social">
+          <icon wx:if="{{isShowSocial('qq')}}" type="qq" custom-class="mr-5" bindtap="openSocialUrl" data-url="{{qqUrl}}"></icon>
+          <icon wx:if="{{isShowSocial('github')}}" type="github" custom-class="mr-5" bindtap="openSocialUrl" data-url="{{githubUrl}}"></icon>
+          <icon wx:if="{{isShowSocial('gitee')}}" type="gitee" bindtap="openSocialUrl" data-url="{{giteeUrl}}"></icon>
+        </view>
+      </view>
+      
+      <!-- 网站公告 -->
+      <view class="blog-card mt-5">
+        <view class="web-info-title">
+          <icon type="bell"></icon>
+          公告
+        </view>
+        <view class="notice-content">
+          {{blogInfo.websiteConfig.websiteNotice}}
+        </view>
+      </view>
+      
+      <!-- 网站信息 -->
+      <view class="blog-card mt-5">
+        <view class="web-info-title">
+          <icon type="chart"></icon>
+          网站资讯
+        </view>
+        <view class="web-info">
+          <view class="info-item">
+            运行时间: <text class="float-right">{{runTime}}</text>
+          </view>
+          <view class="info-item">
+            总访问量: <text class="float-right">{{blogInfo.viewsCount}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>
